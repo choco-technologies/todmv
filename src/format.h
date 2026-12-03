@@ -20,7 +20,7 @@
 
 /** Format version this header describes. */
 #define DMV_VERSION_MAJOR        0
-#define DMV_VERSION_MINOR        6
+#define DMV_VERSION_MINOR        7
 
 /** Header size: version 0.2 added the gradient tables at its end (0.3:
  * OPACITY, 0.4: ICON, 0.5: APPEND - no change to the header). */
@@ -89,6 +89,7 @@ typedef enum
     DMV_OP_TEXT      = 0x18,
     DMV_OP_IMAGE     = 0x19,
     DMV_OP_ICON      = 0x1A,
+    DMV_OP_BACKDROP_BLUR = 0x1B, /**< Version 0.7 */
 
     /* Variables */
     DMV_OP_SET       = 0x40,

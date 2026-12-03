@@ -152,6 +152,7 @@ typedef struct
     bool                      uses_opacity;     /* OPACITY: a version 0.3 view */
     bool                      uses_icon;        /* ICON: a version 0.4 view */
     bool                      uses_append;      /* APPEND: a version 0.5 view */
+    bool                      uses_backdrop;    /* BACKDROP_BLUR: a version 0.7 view */
     bool                      uses_channel;     /* .prop, .change, EMIT: a version 0.6 view */
     uint16_t                  view_name, width, height, longpress, scrollslop;
     int32_t                   entry;            /* Label index, or NO_INDEX */
@@ -838,6 +839,9 @@ static bool check_structure(assembler_t *a, uint8_t opcode, const token_t *word,
                 return false;
             }
             a->uses_opacity = true;
+            return true;
+        case DMV_OP_BACKDROP_BLUR:
+            a->uses_backdrop = true;
             return true;
         case DMV_OP_ICON:
             a->uses_icon = true;
@@ -1720,7 +1724,7 @@ static void finish_output(assembler_t *a)
     put16(header + 4, DMV_VERSION_MAJOR);
     /* The oldest version that has what the view uses: runtimes that know
      * only that run it (they find every table through the header) */
-    put16(header + 6, a->uses_channel ? 6U : a->uses_append ? 5U : a->uses_icon ? 4U : a->uses_opacity ? 3U : (a->gradients_count != 0) ? 2U : 1U);
+    put16(header + 6, a->uses_backdrop ? 7U : a->uses_channel ? 6U : a->uses_append ? 5U : a->uses_icon ? 4U : a->uses_opacity ? 3U : (a->gradients_count != 0) ? 2U : 1U);
     put16(header + 12, a->width);
     put16(header + 14, a->height);
     put16(header + 16, a->view_name);
